@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/build-plugin.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.plugin.json --noEmit",
-    "test": "tsc -p tsconfig.json && node --test \"dist/test/*.test.js\"",
+    "test": "tsc -p tsconfig.json && node scripts/run-tests.mjs",
     "example": "node dist/src/cli/index.js build -c examples/token-sync.config.json && node dist/src/cli/index.js build -c examples/meridian/token-sync.config.json"
   },
   "keywords": ["figma", "figma-plugin", "design-tokens", "figma-variables", "tailwind", "scss", "css-variables", "design-system", "dtcg"],
