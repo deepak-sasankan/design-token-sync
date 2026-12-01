@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund
+      - name: Type-check CLI, core and Figma plugin
+        run: npm run typecheck
+      - name: Unit and CLI tests
+        run: npm test
+      - name: Build CLI and plugin
+        run: npm run build
+      - name: Example outputs are up to date
+        run: |
+          node dist/src/cli/index.js build --check -c examples/token-sync.config.json
+          node dist/src/cli/index.js build --check -c examples/meridian/token-sync.config.json
+
+  integration:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Generated SCSS compiles with Dart Sass
+        run: |
+          printf '@use "sass:map";\n@use "examples/output/tokens" as t;\n.x { color: t.$colors-primary; font-family: map.get(t.$tokens-default, "font-family-body"); }\n' > check.scss
+          npx --yes sass@1 check.scss check.css && cat check.css
+      - name: Generated Tailwind v3 config builds real utilities
+        run: |
+          mkdir -p twcheck && cd twcheck
+          printf 'module.exports = { content: ["./index.html"], presets: [require("../examples/output/tailwind.tokens.js")] };\n' > tailwind.config.js
+          printf '<div class="bg-surface text-text-default p-md rounded-md font-bold opacity-disabled font-body"></div>\n' > index.html
+          printf '@tailwind utilities;\n' > in.css
+          npm init -y >/dev/null && npm install --no-audit --no-fund tailwindcss@3 >/dev/null
+          npx tailwindcss -c tailwind.config.js -i in.css -o out.css
+          for cls in bg-surface p-md rounded-md font-bold opacity-disabled font-body; do grep -q "\.$cls" out.css || { echo "missing .$cls"; cat out.css; exit 1; }; done
+          grep -q "var(--colors-surface)" out.css
+          echo "Tailwind utilities OK"
+      - name: Meridian TypeScript outputs compile in strict mode
+        run: |
+          mkdir -p tscheck && cd tscheck
+          npm init -y >/dev/null && npm install --no-audit --no-fund tailwindcss@3 typescript >/dev/null
+          cp ../examples/meridian/output/tokens.ts ../examples/meridian/output/tailwind.tokens.ts .
+          printf 'import { cssVar } from "./tokens.js";\nexport const v: string = cssVar("color-primary");\n' > use.ts
+          npx tsc --noEmit --strict --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 use.ts tailwind.tokens.ts
+      - name: Package contents
+        run: npm pack --dry-run

@@ -1,0 +1,7 @@
+{
+  "input": "examples/meridian/figma-variables.json",
+  "outDir": "examples/meridian/output",
+  "formats": ["css", "scss", "tailwind3ts", "tailwind4", "ts", "json"],
+  "units": "rem",
+  "themeSelector": "[data-theme=\"{mode}\"]"
+}

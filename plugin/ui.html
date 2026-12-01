@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 12px/1.4 Inter, system-ui, sans-serif; margin: 0; color: var(--figma-color-text, #222); background: var(--figma-color-bg, #fff); }
+  header { padding: 12px 14px 8px; border-bottom: 1px solid var(--figma-color-border, #e5e5e5); }
+  h1 { font-size: 13px; margin: 0 0 8px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  label { display: inline-flex; gap: 4px; align-items: center; }
+  input[type=text], select { font: inherit; padding: 4px 6px; border: 1px solid var(--figma-color-border, #ccc); border-radius: 4px; background: transparent; color: inherit; }
+  button { font: inherit; padding: 5px 10px; border-radius: 5px; border: 1px solid var(--figma-color-border, #ccc); background: transparent; color: inherit; cursor: pointer; }
+  button.primary { background: var(--figma-color-bg-brand, #0d99ff); color: #fff; border-color: transparent; }
+  #status { color: var(--figma-color-text-secondary, #666); margin-top: 4px; }
+  #tabs { display: flex; gap: 4px; padding: 8px 14px 0; flex-wrap: wrap; }
+  .tab.on { border-color: var(--figma-color-border-brand, #0d99ff); }
+  pre { margin: 8px 14px 14px; padding: 10px; height: 400px; overflow: auto; background: var(--figma-color-bg-secondary, #f5f5f5); border-radius: 6px; font: 11px/1.45 "Roboto Mono", Menlo, monospace; white-space: pre; }
+  fieldset { border: 1px solid var(--figma-color-border, #ccc); border-radius: 6px; margin: 8px 0; padding: 6px 8px; }
+  #changes { list-style: none; margin: 4px 0 0; padding: 0; max-height: 90px; overflow: auto; font: 11px/1.5 ui-monospace, monospace; }
+  .chg-added::before { content: "ADD "; color: #14ae5c; font-weight: 600; }
+  .chg-changed::before { content: "MOD "; color: #f2994a; font-weight: 600; }
+  .chg-removed::before { content: "DEL "; color: #f24822; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Design Token Sync</h1>
+  <div class="row">
+    <label>Prefix <input id="prefix" type="text" placeholder="e.g. ds" size="6"></label>
+    <label>Units <select id="units"><option value="px">px</option><option value="rem">rem</option></select></label>
+    <label><input id="collection-names" type="checkbox"> Prefix collection name</label>
+  </div>
+  <div class="row">
+    <label><input id="fmt-css" type="checkbox" checked> CSS</label>
+    <label><input id="fmt-scss" type="checkbox" checked> SCSS</label>
+    <label><input id="fmt-tailwind3" type="checkbox" checked> Tailwind v3</label>
+    <label><input id="fmt-tailwind3ts" type="checkbox"> Tailwind v3 (TS)</label>
+    <label><input id="fmt-tailwind4" type="checkbox"> Tailwind v4</label>
+    <label><input id="fmt-ts" type="checkbox"> TypeScript</label>
+    <label><input id="fmt-json" type="checkbox" checked> DTCG JSON</label>
+  </div>
+  <div class="row">
+    <button id="download-all" class="primary">Download files</button>
+    <button id="download-raw">Export variables JSON (for the CLI)</button>
+    <button id="refresh">Refresh</button>
+  </div>
+  <div id="status">Reading variables…</div>
+  <fieldset id="live-box">
+    <legend>Live sync</legend>
+    <label><input id="live" type="checkbox"> Sync to <code>dts serve</code> on port</label>
+    <input id="port" type="number" value="7777" min="1024" max="65535" style="width:6em">
+    <div id="live-status" aria-live="polite">Off. Run <code>npx dts serve</code> in your project, then turn this on.</div>
+    <ul id="changes"></ul>
+  </fieldset>
+</header>
+<div id="tabs"></div>
+<pre id="output"></pre>
+<!-- SCRIPT -->
+</body>
+</html>

@@ -1,0 +1,358 @@
+{
+  "status": 200,
+  "error": false,
+  "meta": {
+    "variableCollections": {
+      "VC:1": {
+        "id": "VC:1",
+        "name": "Primitives",
+        "modes": [
+          {
+            "modeId": "1:0",
+            "name": "Value"
+          }
+        ],
+        "defaultModeId": "1:0",
+        "remote": false
+      },
+      "VC:2": {
+        "id": "VC:2",
+        "name": "Semantic",
+        "modes": [
+          {
+            "modeId": "2:0",
+            "name": "Light"
+          },
+          {
+            "modeId": "2:1",
+            "name": "Dark"
+          }
+        ],
+        "defaultModeId": "2:0",
+        "remote": false
+      },
+      "VC:3": {
+        "id": "VC:3",
+        "name": "Layout",
+        "modes": [
+          {
+            "modeId": "3:0",
+            "name": "Default"
+          }
+        ],
+        "defaultModeId": "3:0",
+        "remote": false
+      }
+    },
+    "variables": {
+      "V:1": {
+        "id": "V:1",
+        "name": "Colors/Blue/500",
+        "variableCollectionId": "VC:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.11764705882352941,
+            "g": 0.25098039215686274,
+            "b": 0.6862745098039216,
+            "a": 1
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:2": {
+        "id": "V:2",
+        "name": "Colors/Blue/300",
+        "variableCollectionId": "VC:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.5764705882352941,
+            "g": 0.7725490196078432,
+            "b": 0.9921568627450981,
+            "a": 1
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:3": {
+        "id": "V:3",
+        "name": "Colors/Gray/50",
+        "variableCollectionId": "VC:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.9725490196078431,
+            "g": 0.9803921568627451,
+            "b": 0.9882352941176471,
+            "a": 1
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:4": {
+        "id": "V:4",
+        "name": "Colors/Gray/900",
+        "variableCollectionId": "VC:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.058823529411764705,
+            "g": 0.09019607843137255,
+            "b": 0.16470588235294117,
+            "a": 1
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:5": {
+        "id": "V:5",
+        "name": "Colors/Black/Alpha 40",
+        "variableCollectionId": "VC:1",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.4
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:10": {
+        "id": "V:10",
+        "name": "Colors/Surface",
+        "variableCollectionId": "VC:2",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "2:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:3"
+          },
+          "2:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:4"
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "Page background",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:11": {
+        "id": "V:11",
+        "name": "Colors/Text/Default",
+        "variableCollectionId": "VC:2",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "2:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:4"
+          },
+          "2:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:3"
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:12": {
+        "id": "V:12",
+        "name": "Colors/Primary",
+        "variableCollectionId": "VC:2",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "2:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:1"
+          },
+          "2:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:2"
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:13": {
+        "id": "V:13",
+        "name": "Colors/Overlay",
+        "variableCollectionId": "VC:2",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "2:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:5"
+          },
+          "2:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "V:5"
+          }
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:20": {
+        "id": "V:20",
+        "name": "Spacing/SM",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "3:0": 8
+        },
+        "scopes": [
+          "GAP"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:21": {
+        "id": "V:21",
+        "name": "Spacing/MD",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "3:0": 16
+        },
+        "scopes": [
+          "GAP"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:22": {
+        "id": "V:22",
+        "name": "Radius/MD",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "3:0": 8
+        },
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:23": {
+        "id": "V:23",
+        "name": "Font/Weight/Bold",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "3:0": 700
+        },
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:24": {
+        "id": "V:24",
+        "name": "Opacity/Disabled",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "3:0": 40
+        },
+        "scopes": [
+          "OPACITY"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:25": {
+        "id": "V:25",
+        "name": "Font Family/Body",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "STRING",
+        "valuesByMode": {
+          "3:0": "Inter, system-ui, sans-serif"
+        },
+        "scopes": [
+          "FONT_FAMILY"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:26": {
+        "id": "V:26",
+        "name": "Font Size/Body",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "3:0": 16
+        },
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "description": "",
+        "hiddenFromPublishing": false,
+        "remote": false
+      },
+      "V:27": {
+        "id": "V:27",
+        "name": "Internal/Debug",
+        "variableCollectionId": "VC:3",
+        "resolvedType": "BOOLEAN",
+        "valuesByMode": {
+          "3:0": true
+        },
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "description": "",
+        "hiddenFromPublishing": true,
+        "remote": false
+      }
+    }
+  }
+}

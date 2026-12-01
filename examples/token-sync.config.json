@@ -1,0 +1,7 @@
+{
+  "input": "examples/figma-variables.json",
+  "outDir": "examples/output",
+  "formats": ["css", "scss", "tailwind3", "tailwind4", "json"],
+  "units": "px",
+  "themeSelector": "[data-theme=\"{mode}\"]"
+}
